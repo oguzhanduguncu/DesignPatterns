@@ -10,7 +10,8 @@ target_sources(DesignPatterns PRIVATE
         src/main.cpp
         src/AudioBuffer.cpp
         src/AudioEngine.cpp
-        src/Effect.cpp
+        src/GainEffect.cpp
+        src/BypassEffect.cpp
 )
 
 target_include_directories(DesignPatterns PRIVATE src)

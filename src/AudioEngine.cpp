@@ -13,7 +13,14 @@ void AudioEngine::render() {
         buffer_[i] = 1.0f;
     }
 
-    effect_.process(buffer_);
+    if (effect_) {
+        effect_->process(buffer_);
+    }
 
     std::cout << "Rendered buffer with fixed effect\n";
+}
+
+
+void AudioEngine::setEffect(std::unique_ptr<IAudioEffect> effect) {
+    effect_ = std::move(effect);
 }
